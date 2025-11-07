@@ -48,3 +48,12 @@ Adiciones asociadas a un producto dentro de un pedido.
 id_detalle (FK), id_adicion (FK)
 
 ![alt text](image.png)
+
+
+Consultas SQL solicitadas
+
+A continuación se presentan las consultas pedidas en la evaluación, con su explicación y SQL correspondiente.
+
+1. Productos más vendidos
+
+

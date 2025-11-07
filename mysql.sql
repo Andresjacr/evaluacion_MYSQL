@@ -1,5 +1,4 @@
-DROP DATABASE IF EXISTS pizzeria;
-CREATE DATABASE pizzeria CHARACTER SET = 'utf8mb4' COLLATE = 'utf8mb4_unicode_ci';
+CREATE DATABASE pizzeria ;
 USE pizzeria;
 
 -- Tablas principales
@@ -11,7 +10,7 @@ CREATE TABLE cliente (
     correo VARCHAR(120),
     direccion VARCHAR(255),
     fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE producto (
     id_producto INT AUTO_INCREMENT PRIMARY KEY,
@@ -21,13 +20,13 @@ CREATE TABLE producto (
     precio_base DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     disponible BOOLEAN NOT NULL DEFAULT TRUE,
     creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE ingrediente (
     id_ingrediente INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(120) NOT NULL,
     observacion VARCHAR(255)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE producto_ingrediente (
     id_producto INT NOT NULL,
@@ -36,14 +35,14 @@ CREATE TABLE producto_ingrediente (
     PRIMARY KEY (id_producto, id_ingrediente),
     CONSTRAINT fk_pi_producto FOREIGN KEY (id_producto) REFERENCES producto(id_producto) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_pi_ingrediente FOREIGN KEY (id_ingrediente) REFERENCES ingrediente(id_ingrediente) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE adicion (
     id_adicion INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(120) NOT NULL,
     precio DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     activo BOOLEAN NOT NULL DEFAULT TRUE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE combo (
     id_combo INT AUTO_INCREMENT PRIMARY KEY,
@@ -52,7 +51,7 @@ CREATE TABLE combo (
     precio_combo DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     disponible BOOLEAN NOT NULL DEFAULT TRUE,
     creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE combo_producto (
     id_combo INT NOT NULL,
@@ -61,7 +60,7 @@ CREATE TABLE combo_producto (
     PRIMARY KEY (id_combo, id_producto),
     CONSTRAINT fk_cp_combo FOREIGN KEY (id_combo) REFERENCES combo(id_combo) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_cp_producto FOREIGN KEY (id_producto) REFERENCES producto(id_producto) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 CREATE TABLE menu (
     id_menu INT AUTO_INCREMENT PRIMARY KEY,
@@ -70,7 +69,7 @@ CREATE TABLE menu (
     fecha_fin DATE,
     activo BOOLEAN NOT NULL DEFAULT TRUE,
     creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 CREATE TABLE menu_item (
     id_menu_item INT AUTO_INCREMENT PRIMARY KEY,
@@ -82,7 +81,7 @@ CREATE TABLE menu_item (
     CONSTRAINT fk_mi_producto FOREIGN KEY (id_producto) REFERENCES producto(id_producto) ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT fk_mi_combo FOREIGN KEY (id_combo) REFERENCES combo(id_combo) ON DELETE SET NULL ON UPDATE CASCADE,
     CHECK ( (id_producto IS NOT NULL) OR (id_combo IS NOT NULL) )
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE pedido (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
@@ -93,7 +92,7 @@ CREATE TABLE pedido (
     total DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     observaciones TEXT,
     CONSTRAINT fk_pedido_cliente FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente) ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE detalle_pedido (
     id_detalle INT AUTO_INCREMENT PRIMARY KEY,
@@ -107,7 +106,7 @@ CREATE TABLE detalle_pedido (
     CONSTRAINT fk_dp_producto FOREIGN KEY (id_producto) REFERENCES producto(id_producto) ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT fk_dp_combo FOREIGN KEY (id_combo) REFERENCES combo(id_combo) ON DELETE SET NULL ON UPDATE CASCADE,
     CHECK ( (id_producto IS NOT NULL) OR (id_combo IS NOT NULL) )
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE detalle_adicion (
     id_detalle_adicion INT AUTO_INCREMENT PRIMARY KEY,
@@ -118,17 +117,17 @@ CREATE TABLE detalle_adicion (
     subtotal DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     CONSTRAINT fk_da_detalle FOREIGN KEY (id_detalle) REFERENCES detalle_pedido(id_detalle) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_da_adicion FOREIGN KEY (id_adicion) REFERENCES adicion(id_adicion) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
-
+--ejemplo de uso
 USE pizzeria;
 
 INSERT INTO cliente (nombre, telefono, correo) VALUES
-('Carlos Pérez', '3124567890', 'carlos.perez@example.com'),
-('Ana Gómez', '3159876543', 'ana.gomez@example.com'),
-('Luis Torres', '3004567891', 'luis.torres@example.com'),
-('Marta Díaz', '3107896543', 'marta.diaz@example.com'),
-('Pedro Ramírez', '3161239874', 'pedro.ramirez@example.com');
+('Carlos Pérez', '3124567890', 'carlos.perez@gmail.com'),
+('Ana Gómez', '3159876543', 'ana.gomez@gmail.com'),
+('Luis Torres', '3004567891', 'luis.torres@gmail.com'),
+('Marta Díaz', '3107896543', 'marta.diaz@gmail.com'),
+('Pedro Ramírez', '3161239874', 'pedro.ramirez@gmail.com');
 
 INSERT INTO producto (nombre, tipo, precio_base) VALUES
 ('Pizza Margarita', 'pizza', 25000.00),
